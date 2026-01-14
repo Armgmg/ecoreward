@@ -50,7 +50,7 @@ class RewardController extends Controller
             'berat' => 0,
             'reward' => $reward->name,
             'poin' => -$reward->poin_required,
-            'status' => 'completed',
+            'status' => 'approved',
         ]);
 
         // Update user poin

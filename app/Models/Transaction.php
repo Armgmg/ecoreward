@@ -21,4 +21,22 @@ class Transaction extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function getDescriptionAttribute()
+    {
+        return $this->jenis_sampah ?? ($this->reward ?? 'Transaksi');
+    }
+
+    public function getDisplayPoinAttribute()
+    {
+        return $this->poin;
+    }
+
+    public function getTypeAttribute($value)
+    {
+        if ($this->tipe_transaksi === 'setor') {
+            return 'scan';
+        }
+        return $this->tipe_transaksi; // 'tukar' or others
+    }
 }

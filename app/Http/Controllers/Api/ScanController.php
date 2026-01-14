@@ -61,13 +61,13 @@ class ScanController extends Controller
         ]);
     }
 
-    // Get all scans for user
-    public function userScans()
+
+    public function userScans(Request $request)
     {
         $scans = Scan::where('user_id', auth()->id())
             ->latest()
             ->get()
-            ->map(function($scan) {
+            ->map(function ($scan) {
                 return [
                     'id' => $scan->id,
                     'image_path' => $scan->image_path ? asset('storage/' . $scan->image_path) : null,
@@ -85,3 +85,4 @@ class ScanController extends Controller
             'data' => $scans
         ]);
     }
+}

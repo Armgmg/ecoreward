@@ -8,6 +8,7 @@ class Reward extends Model
 {
     protected $fillable = [
         'name',
+        'category',
         'description',
         'poin_required',
         'image',

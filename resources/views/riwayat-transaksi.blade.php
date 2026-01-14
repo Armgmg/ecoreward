@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
                 opacity: 0;
                 transform: translateY(10px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -22,6 +24,7 @@
                 opacity: 0;
                 transform: translateY(20px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -49,6 +52,7 @@
         }
     </style>
 </head>
+
 <body class="bg-gray-50 dark:bg-gray-900">
     <div class="flex h-screen bg-gray-50 dark:bg-gray-900">
         <x-sidebar />
@@ -56,29 +60,38 @@
         <!-- Main Content -->
         <div class="flex-1 flex flex-col overflow-hidden">
             <!-- Top Header -->
-            <div class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-8 py-6 flex items-center justify-between">
+            <div
+                class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-8 py-6 flex items-center justify-between">
                 <div>
                     <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Riwayat</h2>
                     <p class="text-gray-600 dark:text-gray-400 mt-1">Kelola sampahmu, selamatkan bumi.</p>
                 </div>
                 <div class="flex items-center gap-6">
-                    <div class="bg-teal-50 dark:bg-teal-900/20 px-4 py-3 rounded-lg border border-teal-200 dark:border-teal-900/50">
+                    <div
+                        class="bg-teal-50 dark:bg-teal-900/20 px-4 py-3 rounded-lg border border-teal-200 dark:border-teal-900/50">
                         <div class="flex items-center gap-2">
                             <svg class="w-5 h-5 text-teal-600" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M8.16 2.75a.75.75 0 00-1.32 0l-.478 1.408A.75.75 0 006.25 5h1.5a.75.75 0 00.75-.75v-1.5zm4.08 0a.75.75 0 00-1.32 0l-.478 1.408A.75.75 0 0010.25 5h1.5a.75.75 0 00.75-.75v-1.5zM3.75 4a.75.75 0 00-.75.75v.5h13v-.5a.75.75 0 00-.75-.75h-11.5zM3 6.5v9.75A2.75 2.75 0 005.75 19h8.5A2.75 2.75 0 0017 16.25V6.5H3z"></path>
+                                <path
+                                    d="M8.16 2.75a.75.75 0 00-1.32 0l-.478 1.408A.75.75 0 006.25 5h1.5a.75.75 0 00.75-.75v-1.5zm4.08 0a.75.75 0 00-1.32 0l-.478 1.408A.75.75 0 0010.25 5h1.5a.75.75 0 00.75-.75v-1.5zM3.75 4a.75.75 0 00-.75.75v.5h13v-.5a.75.75 0 00-.75-.75h-11.5zM3 6.5v9.75A2.75 2.75 0 005.75 19h8.5A2.75 2.75 0 0017 16.25V6.5H3z">
+                                </path>
                             </svg>
                             <div>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">Saldo Anda</p>
-                                <p class="text-lg font-bold text-teal-600 dark:text-teal-400" id="riwayatPoints">2450 Pts</p>
+                                <p class="text-lg font-bold text-teal-600 dark:text-teal-400" id="riwayatPoints">
+                                    {{ number_format(Auth::user()->poin ?? 0, 0, ',', '.') }} Pts
+                                </p>
                             </div>
                         </div>
                     </div>
-                    <button class="relative p-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                    <a href="{{ route('notifications.index') }}"
+                        class="relative p-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
+                            </path>
                         </svg>
-                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-                    </button>
+                        <span id="notificationDot" class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full hidden"></span>
+                    </a>
                 </div>
             </div>
 
@@ -88,16 +101,25 @@
                     <!-- Title Section -->
                     <div class="mb-8 animate-fade-in">
                         <h1 class="text-4xl font-bold text-gray-900 dark:text-white">Riwayat Aktivitas</h1>
-                        <p class="text-gray-600 dark:text-gray-400 mt-2">Pantau status setoran sampah dan penukaran poin Anda.</p>
+                        <p class="text-gray-600 dark:text-gray-400 mt-2">Pantau status setoran sampah dan penukaran poin
+                            Anda.</p>
                     </div>
 
                     <!-- Tabs -->
+                    @php
+                        $showScansByDefault = $transactions->isEmpty() && $scans->isNotEmpty();
+                        $activeClass = 'px-6 py-4 font-semibold text-teal-600 dark:text-teal-400 border-b-2 border-teal-600 dark:border-teal-400 transition';
+                        $inactiveClass = 'px-6 py-4 font-semibold text-gray-600 dark:text-gray-400 border-b-2 border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition';
+                    @endphp
+
                     <div class="mb-8 animate-slide-in-up">
                         <div class="flex gap-4 border-b border-gray-200 dark:border-gray-700">
-                            <button onclick="switchTab('transactions')" id="tab-transactions" class="px-6 py-4 font-semibold text-teal-600 dark:text-teal-400 border-b-2 border-teal-600 dark:border-teal-400 transition">
+                            <button onclick="switchTab('transactions')" id="tab-transactions"
+                                class="{{ !$showScansByDefault ? $activeClass : $inactiveClass }}">
                                 📦 Transaksi
                             </button>
-                            <button onclick="switchTab('scans')" id="tab-scans" class="px-6 py-4 font-semibold text-gray-600 dark:text-gray-400 border-b-2 border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition">
+                            <button onclick="switchTab('scans')" id="tab-scans"
+                                class="{{ $showScansByDefault ? $activeClass : $inactiveClass }}">
                                 ♻️ Scan Sampah
                             </button>
                         </div>
@@ -107,26 +129,34 @@
                     <div class="mb-8 animate-slide-in-up">
                         <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
                             <div class="flex gap-3">
-                                <button onclick="toggleFilterMenu()" class="flex items-center gap-2 px-4 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                                <button onclick="toggleFilterMenu()"
+                                    class="flex items-center gap-2 px-4 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z">
+                                        </path>
                                     </svg>
                                     Filter
                                 </button>
-                                <button onclick="exportData()" class="flex items-center gap-2 px-4 py-3 bg-gray-900 dark:bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-800 dark:hover:bg-gray-600 transition">
+                                <button onclick="exportData()"
+                                    class="flex items-center gap-2 px-4 py-3 bg-gray-900 dark:bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-800 dark:hover:bg-gray-600 transition">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                                     </svg>
                                     Export
                                 </button>
                             </div>
 
                             <!-- Filter Menu -->
-                            <div id="filterMenu" class="hidden absolute mt-12 right-8 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-4 min-w-64 z-10">
+                            <div id="filterMenu"
+                                class="hidden absolute mt-12 right-8 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-4 min-w-64 z-10">
                                 <div class="space-y-4">
                                     <div>
-                                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Status</label>
-                                        <select class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg">
+                                        <label
+                                            class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Status</label>
+                                        <select
+                                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg">
                                             <option>Semua Status</option>
                                             <option>Terverifikasi</option>
                                             <option>Menunggu</option>
@@ -134,18 +164,26 @@
                                         </select>
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Tanggal Mulai</label>
-                                        <input type="date" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg">
+                                        <label
+                                            class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Tanggal
+                                            Mulai</label>
+                                        <input type="date"
+                                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg">
                                     </div>
                                     <div>
-                                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Tanggal Akhir</label>
-                                        <input type="date" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg">
+                                        <label
+                                            class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Tanggal
+                                            Akhir</label>
+                                        <input type="date"
+                                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg">
                                     </div>
                                     <div class="flex gap-2 pt-2">
-                                        <button class="flex-1 px-3 py-2 bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition">
+                                        <button
+                                            class="flex-1 px-3 py-2 bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition">
                                             Terapkan
                                         </button>
-                                        <button onclick="toggleFilterMenu()" class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                                        <button onclick="toggleFilterMenu()"
+                                            class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                                             Batal
                                         </button>
                                     </div>
@@ -155,17 +193,32 @@
                     </div>
 
                     <!-- Transactions Tab Content -->
-                    <div id="transactions-content" class="bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 overflow-hidden animate-slide-in-up">
+                    <div id="transactions-content"
+                        class="{{ $showScansByDefault ? 'hidden' : '' }} bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 overflow-hidden animate-slide-in-up">
                         <div class="overflow-x-auto">
+
                             <table class="w-full">
                                 <thead>
-                                    <tr class="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50">
-                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">TRANSAKSI</th>
-                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">TANGGAL</th>
-                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">BERAT</th>
-                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">POIN</th>
-                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">STATUS</th>
-                                        <th class="px-6 py-4 text-right text-sm font-semibold text-gray-700 dark:text-gray-300">ACTION</th>
+                                    <tr
+                                        class="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50">
+                                        <th
+                                            class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            TRANSAKSI</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            TANGGAL</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            BERAT</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            POIN</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            STATUS</th>
+                                        <th
+                                            class="px-6 py-4 text-right text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            ACTION</th>
                                     </tr>
                                 </thead>
                                 <tbody id="transactionTableBody" class="divide-y divide-gray-200 dark:divide-gray-700">
@@ -176,18 +229,34 @@
                     </div>
 
                     <!-- Scans Tab Content -->
-                    <div id="scans-content" class="hidden bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 overflow-hidden animate-slide-in-up">
+                    <div id="scans-content"
+                        class="{{ $showScansByDefault ? '' : 'hidden' }} bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-200 dark:border-gray-700 overflow-hidden animate-slide-in-up">
                         <div class="overflow-x-auto">
                             <table class="w-full">
                                 <thead>
-                                    <tr class="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50">
-                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">FOTO</th>
-                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">TANGGAL</th>
-                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">TERDETEKSI</th>
-                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">BERAT</th>
-                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">POIN</th>
-                                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">STATUS</th>
-                                        <th class="px-6 py-4 text-right text-sm font-semibold text-gray-700 dark:text-gray-300">ACTION</th>
+                                    <tr
+                                        class="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50">
+                                        <th
+                                            class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            FOTO</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            TANGGAL</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            TERDETEKSI</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            BERAT</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            POIN</th>
+                                        <th
+                                            class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            STATUS</th>
+                                        <th
+                                            class="px-6 py-4 text-right text-sm font-semibold text-gray-700 dark:text-gray-300">
+                                            ACTION</th>
                                     </tr>
                                 </thead>
                                 <tbody id="scansTableBody" class="divide-y divide-gray-200 dark:divide-gray-700">
@@ -202,64 +271,86 @@
     </div>
 
     <script>
-        // Data dari Laravel Blade
-        const scansData = @json($scans ?? []);
-        const transactionsData = @json($transactions ?? []);
+        const transactionsData = @json($transactions);
+        const scansData = @json($scans);
 
-        // Load current points from localStorage atau dari user model
-        let currentPoints = parseInt(localStorage.getItem('userPoints')) || 2450;
-        
-        // Update points display on page load
-        function updateRiwayatPointsDisplay() {
-            const formattedPoints = currentPoints.toLocaleString('id-ID');
-            const riwayatPointsEl = document.getElementById('riwayatPoints');
-            if (riwayatPointsEl) {
-                riwayatPointsEl.textContent = formattedPoints + ' Pts';
+        document.addEventListener('DOMContentLoaded', () => {
+             checkNotifications();
+        });
+
+        async function checkNotifications() {
+            try {
+                const res = await fetch("{{ route('notifications.data') }}");
+                const data = await res.json();
+                if (data.count > 0) {
+                   const dot = document.getElementById('notificationDot');
+                   if(dot) dot.classList.remove('hidden');
+                } else {
+                   const dot = document.getElementById('notificationDot');
+                   if(dot) dot.classList.add('hidden');
+                }
+            } catch (e) {
+                console.error('Failed to check notifications', e);
             }
         }
-        
-        // Load and display transactions
+
+        function updateRiwayatPointsDisplay() {
+            // Placeholder for potentially updating points dynamically
+            const pointsEl = document.getElementById('riwayatPoints');
+            if (pointsEl && window.authPoin) pointsEl.textContent = window.authPoin + ' Pts';
+        }
+
         function loadTransactions() {
             const tbody = document.getElementById('transactionTableBody');
             const transactions = transactionsData || [];
-            
+
             console.log('Transactions data:', transactions);
-            
+
             // If no transactions, show empty message
             if (transactions.length === 0) {
-                tbody.innerHTML = '<tr class="table-row-hover"><td colspan="6" class="px-6 py-8 text-center text-gray-600 dark:text-gray-400">Belum ada riwayat transaksi penukaran</td></tr>';
+                tbody.innerHTML = `
+            <tr class="table-row-hover">
+                <td colspan="6" class="px-6 py-8 text-center text-gray-600 dark:text-gray-400">Belum ada riwayat transaksi penukaran</td>
+            </tr>`;
                 return;
             }
-            
+
+            // Generate table rows from transactions
             // Generate table rows from transactions
             tbody.innerHTML = transactions.map(tx => {
+                const isDeposit = tx.tipe_transaksi === 'setor';
+                const sign = isDeposit ? '+' : '-';
+                const colorClass = isDeposit ? 'text-teal-600 dark:text-teal-400' : 'text-red-600 dark:text-red-400';
+                const bgClass = isDeposit ? 'bg-teal-100 dark:bg-teal-900/30' : 'bg-red-100 dark:bg-red-900/30';
+                const icon = isDeposit ? '♻️' : '🎁';
+
                 return `
-                    <tr class="table-row-hover">
-                        <td class="px-6 py-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-lg bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center">
-                                    <span class="text-lg">🎁</span>
-                                </div>
-                                <span class="font-semibold text-gray-900 dark:text-white line-clamp-2">${tx.jenis_sampah || 'Transaksi'}</span>
-                            </div>
-                        </td>
-                        <td class="px-6 py-4 text-gray-600 dark:text-gray-400">${new Date(tx.created_at).toLocaleDateString('id-ID')}</td>
-                        <td class="px-6 py-4 text-gray-600 dark:text-gray-400">${tx.berat} kg</td>
-                        <td class="px-6 py-4">
-                            <span class="font-bold text-red-600 dark:text-red-400">- ${tx.poin || 0} pts</span>
-                        </td>
-                        <td class="px-6 py-4">
-                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-semibold rounded-full">
-                                Selesai
-                            </span>
-                        </td>
-                        <td class="px-6 py-4 text-right">
-                            <button class="text-teal-600 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300 font-semibold transition">
-                                Detail
-                            </button>
-                        </td>
-                    </tr>
-                `;
+            <tr class="table-row-hover">
+                <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg ${bgClass} flex items-center justify-center">
+                            <span class="text-lg">${icon}</span>
+                        </div>
+                        <span class="font-semibold text-gray-900 dark:text-white line-clamp-2">${tx.jenis_sampah || 'Transaksi'}</span>
+                    </div>
+                </td>
+                <td class="px-6 py-4 text-gray-600 dark:text-gray-400">${new Date(tx.created_at).toLocaleDateString('id-ID')}</td>
+                <td class="px-6 py-4 text-gray-600 dark:text-gray-400">${tx.berat ? tx.berat + ' kg' : '-'}</td>
+                <td class="px-6 py-4">
+                    <span class="font-bold ${colorClass}">${sign} ${tx.poin || 0} pts</span>
+                </td>
+                <td class="px-6 py-4">
+                    <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-semibold rounded-full">
+                        Selesai
+                    </span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                    <button class="text-teal-600 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300 font-semibold transition">
+                        Detail
+                    </button>
+                </td>
+            </tr>
+            `;
             }).join('');
         }
 
@@ -267,14 +358,17 @@
         function loadScans() {
             const tbody = document.getElementById('scansTableBody');
             const scans = scansData || [];
-            
+
             console.log('Scans data:', scans);
-            
+
             if (scans.length === 0) {
-                tbody.innerHTML = '<tr class="table-row-hover"><td colspan="7" class="px-6 py-8 text-center text-gray-600 dark:text-gray-400">Belum ada riwayat scan</td></tr>';
+                tbody.innerHTML = `
+                <tr class="table-row-hover">
+                    <td colspan="7" class="px-6 py-8 text-center text-gray-600 dark:text-gray-400">Belum ada riwayat scan</td>
+                </tr>`;
                 return;
             }
-            
+
             tbody.innerHTML = scans.map(scan => {
                 const statusColor = scan.status === 'approved' ? 'green' : scan.status === 'rejected' ? 'red' : 'amber';
                 const statusText = scan.status === 'approved' ? 'Disetujui' : scan.status === 'rejected' ? 'Ditolak' : 'Menunggu';
@@ -287,59 +381,77 @@
                 } catch (e) {
                     detectedItems = 'Error parsing items';
                 }
-                
+
                 return `
-                    <tr class="table-row-hover">
-                        <td class="px-6 py-4">
-                            <div class="w-10 h-10 rounded-lg overflow-hidden bg-slate-200 dark:bg-slate-700">
-                                <img src="/storage/${scan.image_path}" alt="Scan" class="w-full h-full object-cover">
-                            </div>
-                        </td>
-                        <td class="px-6 py-4 text-gray-600 dark:text-gray-400">${new Date(scan.created_at).toLocaleDateString('id-ID')}</td>
-                        <td class="px-6 py-4 text-gray-600 dark:text-gray-400">${detectedItems}</td>
-                        <td class="px-6 py-4 text-gray-600 dark:text-gray-400">${scan.total_weight ? scan.total_weight + ' kg' : '-'}</td>
-                        <td class="px-6 py-4">
-                            <span class="font-bold text-teal-600 dark:text-teal-400">${scan.poin_earned ? '+' + scan.poin_earned : '0'}</span>
-                        </td>
-                        <td class="px-6 py-4">
-                            <span class="px-3 py-1 bg-${statusColor}-100 dark:bg-${statusColor}-900/30 text-${statusColor}-700 dark:text-${statusColor}-400 text-xs font-semibold rounded-full">
-                                ${statusText}
-                            </span>
-                        </td>
-                        <td class="px-6 py-4 text-right">
-                            <a href="/scan/${scan.id}" class="text-teal-600 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300 font-semibold transition">
-                                Detail
-                            </a>
-                        </td>
-                    </tr>
-                `;
+    <tr class="table-row-hover">
+        <td class="px-6 py-4">
+            <div class="w-10 h-10 rounded-lg overflow-hidden bg-slate-200 dark:bg-slate-700">
+                <img src="/storage/${scan.image_path}" alt="Scan" class="w-full h-full object-cover">
+            </div>
+        </td>
+        <td class="px-6 py-4 text-gray-600 dark:text-gray-400">${new Date(scan.created_at).toLocaleDateString('id-ID')}
+        </td>
+        <td class="px-6 py-4 text-gray-600 dark:text-gray-400">${detectedItems}</td>
+        <td class="px-6 py-4 text-gray-600 dark:text-gray-400">${scan.total_weight ? scan.total_weight + ' kg' : '-'}
+        </td>
+        <td class="px-6 py-4">
+            <span class="font-bold text-teal-600 dark:text-teal-400">${scan.poin_earned ? '+' + scan.poin_earned :
+                        '0'}</span>
+        </td>
+        <td class="px-6 py-4">
+            <span
+                class="px-3 py-1 bg-${statusColor}-100 dark:bg-${statusColor}-900/30 text-${statusColor}-700 dark:text-${statusColor}-400 text-xs font-semibold rounded-full">
+                ${statusText}
+            </span>
+        </td>
+        <td class="px-6 py-4 text-right">
+            <a href="/scan/${scan.id}"
+                class="text-teal-600 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300 font-semibold transition">
+                Detail
+            </a>
+        </td>
+    </tr>
+    `;
             }).join('');
         }
 
         // Switch between tabs
+        // Switch between tabs
         function switchTab(tab) {
-            // Update button styles
-            document.getElementById('tab-transactions').classList.toggle('border-teal-600 dark:border-teal-400 text-teal-600 dark:text-teal-400', tab === 'transactions');
-            document.getElementById('tab-transactions').classList.toggle('border-transparent text-gray-600 dark:text-gray-400', tab !== 'transactions');
-            
-            document.getElementById('tab-scans').classList.toggle('border-teal-600 dark:border-teal-400 text-teal-600 dark:text-teal-400', tab === 'scans');
-            document.getElementById('tab-scans').classList.toggle('border-transparent text-gray-600 dark:text-gray-400', tab !== 'scans');
-            
+            const tabTx = document.getElementById('tab-transactions');
+            const tabScans = document.getElementById('tab-scans');
+
+            // Active classes
+            const activeClass = 'px-6 py-4 font-semibold text-teal-600 dark:text-teal-400 border-b-2 border-teal-600 dark:border-teal-400 transition';
+            // Inactive classes
+            const inactiveClass = 'px-6 py-4 font-semibold text-gray-600 dark:text-gray-400 border-b-2 border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition';
+
+            if (tab === 'transactions') {
+                tabTx.className = activeClass;
+                tabScans.className = inactiveClass;
+            } else {
+                tabTx.className = inactiveClass;
+                tabScans.className = activeClass;
+            }
+
             // Update content visibility
             document.getElementById('transactions-content').classList.toggle('hidden', tab !== 'transactions');
             document.getElementById('scans-content').classList.toggle('hidden', tab !== 'scans');
         }
-        
+
         // Load on page load
         document.addEventListener('DOMContentLoaded', () => {
             console.log('DOM loaded, loading data...');
-            console.log('Scans:', scansData);
-            console.log('Transactions:', transactionsData);
             updateRiwayatPointsDisplay();
             loadTransactions();
             loadScans();
+
+            // Auto-switch to scans if transactions empty but scans exist
+            if ((!transactionsData || transactionsData.length === 0) && (scansData && scansData.length > 0)) {
+                switchTab('scans');
+            }
         });
-        
+
         // Also call immediately in case DOM is already loaded
         if (document.readyState === 'loading') {
             // Wait for DOM
@@ -348,8 +460,12 @@
             updateRiwayatPointsDisplay();
             loadTransactions();
             loadScans();
+
+            if ((!transactionsData || transactionsData.length === 0) && (scansData && scansData.length > 0)) {
+                switchTab('scans');
+            }
         }
-        
+
         function toggleFilterMenu() {
             const menu = document.getElementById('filterMenu');
             menu.classList.toggle('hidden');
@@ -360,14 +476,14 @@
         }
 
         // Close filter menu when clicking outside
-        document.addEventListener('click', function(event) {
+        document.addEventListener('click', function (event) {
             const filterMenu = document.getElementById('filterMenu');
             const filterBtn = event.target.closest('button');
-            
+
             if (filterBtn && filterBtn.textContent.includes('Filter')) {
                 return;
             }
-            
+
             if (!event.target.closest('#filterMenu')) {
                 filterMenu.classList.add('hidden');
             }
@@ -402,4 +518,5 @@
         }
     </style>
 </body>
+
 </html>

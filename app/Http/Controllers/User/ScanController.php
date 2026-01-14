@@ -32,16 +32,38 @@ class ScanController extends Controller
             $detectedItems = json_decode($request->detected_items, true);
         }
 
+        $confidence = $validated['ai_confidence'] ?? 0;
+        $status = 'pending';
+        $adminNotes = null;
+
+        if ($confidence < 90) {
+            $status = 'rejected';
+            $adminNotes = 'Ditolak otomatis oleh sistem: Akurasi AI terlalu rendah (< 90%). Silakan upload foto yang lebih jelas.';
+        } elseif ($confidence >= 90) {
+            $adminNotes = 'SYSTEM_VERIFIED: Akurasi AI tinggi (> 90%). Menunggu input berat dari admin.';
+        }
+
         $scan = Scan::create([
             'user_id' => Auth::id(),
             'image_path' => $imagePath,
             'detected_items' => $detectedItems,
             'ai_result' => [
-                'confidence' => $validated['ai_confidence'] ?? 0,
+                'confidence' => $confidence,
                 'timestamp' => now()->toIso8601String(),
             ],
-            'status' => 'pending',
+            'status' => $status,
+            'admin_notes' => $adminNotes,
         ]);
+
+        if ($status === 'rejected') {
+            return redirect()->route('user.scan.show', $scan)
+                ->with('error', 'Scan ditolak otomatis karena akurasi AI rendah.');
+        }
+
+        if ($confidence >= 90) {
+            return redirect()->route('user.scan.show', $scan)
+                ->with('success', 'Scan terverifikasi otomatis oleh AI! Menunggu input berat dari admin.');
+        }
 
         return redirect()->route('user.scan.show', $scan)
             ->with('success', 'Scan berhasil diupload! Menunggu konfirmasi admin.');

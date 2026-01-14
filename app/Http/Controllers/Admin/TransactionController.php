@@ -68,11 +68,23 @@ class TransactionController extends Controller
             ->latest()
             ->get();
 
-        $pending = Transaction::with('user')
+        $pendingTransactions = Transaction::with('user')
             ->where('status', 'pending')
             ->latest()
             ->get();
 
-        return view('admin.transactions.riwayat', compact('approved', 'rejected', 'pending'));
+        $pendingScans = \App\Models\Scan::with('user')
+            ->where('status', 'pending')
+            ->latest()
+            ->get();
+
+        $rejectedScans = \App\Models\Scan::with('user')
+            ->where('status', 'rejected')
+            ->latest()
+            ->get();
+
+        // Gabungkan transaction dan scans untuk view, atau kirim terpisah
+
+        return view('admin.transactions.riwayat', compact('approved', 'rejected', 'pendingTransactions', 'pendingScans', 'rejectedScans'));
     }
 }

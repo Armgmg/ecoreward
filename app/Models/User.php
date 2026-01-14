@@ -23,6 +23,8 @@ class User extends Authenticatable
         'password',
         'poin',
         'role',
+        'phone_number',
+        'address',
     ];
 
     /**

@@ -51,6 +51,21 @@ class ScanConfirmationController extends Controller
         // Add poin to user using increment method (more safe)
         $scan->user->increment('poin', $validated['poin']);
 
+        // Create Transaction Record
+        \App\Models\Transaction::create([
+            'user_id' => $scan->user_id,
+            'tipe_transaksi' => 'setor',
+            'jenis_sampah' => 'Scan Sampah AI', // Or specific type if available in detected_items
+            'berat' => $validated['weight'],
+            'poin' => $validated['poin'],
+            'status' => 'approved',
+            'created_at' => $scan->created_at, // Preserve scan timestamp or use now()
+            'updated_at' => now(),
+        ]);
+
+        // Send Notification
+        $scan->user->notify(new \App\Notifications\ScanStatusUpdated($scan, 'approved'));
+
         return redirect()->route('admin.scans.index')
             ->with('success', 'Scan berhasil dikonfirmasi dan poin telah ditambahkan!');
     }
@@ -66,6 +81,9 @@ class ScanConfirmationController extends Controller
             'admin_notes' => $validated['reason'],
             'confirmed_by' => Auth::id(),
         ]);
+
+        // Send Notification
+        $scan->user->notify(new \App\Notifications\ScanStatusUpdated($scan, 'rejected'));
 
         return redirect()->route('admin.scans.index')
             ->with('success', 'Scan berhasil ditolak!');
